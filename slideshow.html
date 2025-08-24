@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Slideshow</title>
+<style>
+  body {
+    margin: 0;
+    background-color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  #slideshow {
+    position: relative;
+    width: 80%;
+    max-width: 800px;
+    height: 450px;
+    overflow: hidden;
+  }
+  #slideshow img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+  }
+  #slideshow img.active {
+    opacity: 1;
+  }
+</style>
+</head>
+<body>
+
+<div id="slideshow">
+  <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb" class="active">
+  <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e">
+  <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e">
+  <img src="https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0">
+</div>
+
+<script>
+let slides = document.querySelectorAll("#slideshow img");
+let current = 0;
+const duration = 8000; // مدة كل صورة بالمللي ثانية
+
+function nextSlide() {
+  slides[current].classList.remove("active");
+  current = (current + 1) % slides.length;
+  slides[current].classList.add("active");
+}
+
+// تبديل الصور تلقائيًا
+setInterval(nextSlide, duration);
+</script>
+
+</body>
+</html>
